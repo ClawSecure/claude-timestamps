@@ -1,0 +1,104 @@
+{
+  "name": "claude-timestamps",
+  "displayName": "Claude Timestamps - Live Session Transcripts for Claude Code",
+  "description": "See timestamps on every Claude Code message. Live session transcript sidebar with full conversation history, tool calls, and search. Works across all workspaces. Free by ClawSecure.",
+  "version": "1.0.0",
+  "publisher": "ClawSecure",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": [
+    "claude-code",
+    "timestamps",
+    "session-transcript",
+    "claude-code-extension",
+    "conversation-log",
+    "cursor",
+    "windsurf",
+    "ai-coding-assistant",
+    "developer-productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClawSecure/claude-timestamps"
+  },
+  "homepage": "https://clawsecure.ai",
+  "bugs": {
+    "url": "https://github.com/ClawSecure/claude-timestamps/issues"
+  },
+  "license": "MIT",
+  "galleryBanner": {
+    "color": "#05060a",
+    "theme": "dark"
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-timestamps",
+          "title": "Claude Timestamps",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claude-timestamps": [
+        {
+          "type": "webview",
+          "id": "claudeTimestamps.sessionView",
+          "name": "Session Log"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeTimestamps.refresh",
+        "title": "Claude Timestamps: Refresh"
+      },
+      {
+        "command": "claudeTimestamps.clearFilter",
+        "title": "Claude Timestamps: Show All Sessions"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Timestamps",
+      "properties": {
+        "claudeTimestamps.transcriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Override path to Claude transcript directory (default: ~/.claude/projects/)"
+        },
+        "claudeTimestamps.maxMessages": {
+          "type": "number",
+          "default": 500,
+          "description": "Max messages to show per session (0 = unlimited)"
+        },
+        "claudeTimestamps.showToolCalls": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show tool call entries (file reads, writes, bash commands) in the transcript"
+        },
+        "claudeTimestamps.timestampFormat": {
+          "type": "string",
+          "enum": ["relative", "absolute", "both"],
+          "default": "both",
+          "description": "How to display timestamps: absolute (May 24, 3:42 PM), relative (3h ago), or both"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
